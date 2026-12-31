@@ -408,15 +408,35 @@ if (savedPuzzle && savedSolution && savedDif === dif) {
 
 } else {
 
-    fetch(`https://api.mtsudoku.com/v1/generate?mode=classic&difficulty=${dif}`)
-        .then(response => response.json()).then(data => {
-            sudokuGame.puzzle = data.puzzle;
-            sudokuGame.solution = data.solution;
+    const query = `{newboard(limit:1){grids{value,solution,difficulty}}}`;
+
+    fetch(`https://sudoku-api.vercel.app/api/dosuku?query=${encodeURIComponent(query)}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Failed to generate Sudoku");
+            }
+            return response.json();
+        })
+        .then(data => {
+
+            const generated = data.data.newboard.grids[0];
+
+            sudokuGame.puzzle = generated.value.flat().join("");
+            sudokuGame.solution = generated.solution.flat().join("");
+
             localStorage.setItem("puzzle", sudokuGame.puzzle);
             localStorage.setItem("solution", sudokuGame.solution);
             localStorage.setItem("savedDif", dif);
-            sudokuGame.loadPuzzle(sudokuGame.puzzle, sudokuGame.solution);
+
+            sudokuGame.loadPuzzle(
+                sudokuGame.puzzle,
+                sudokuGame.solution
+            );
+
             saveGame();
         })
-        .catch(error => { console.log("Error:" + error) });
+        .catch(error => {
+            console.error("Error:", error);
+            sudokuUI.showMessage("Could not generate Sudoku. Please try again.");
+        });
 }

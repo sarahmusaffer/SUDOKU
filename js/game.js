@@ -419,7 +419,7 @@ if (savedPuzzle && savedSolution && savedDif === dif) {
         })
         .then(data => {
 
-            const generated = data.data.newboard.grids[0];
+            const generated = data.newboard.grids[0];
 
             sudokuGame.puzzle = generated.value.flat().join("");
             sudokuGame.solution = generated.solution.flat().join("");

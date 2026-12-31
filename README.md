@@ -27,7 +27,7 @@ The project uses **Object-Oriented Programming (OOP)** to organize the game logi
 - JavaScript
 - JavaScript Classes (OOP)
 - Local Storage
-- MTSudoku API
+- Dosuku API
 
 ##  Project Structure
 
